@@ -3,8 +3,8 @@ name: Nightly lottery results
 # Keeps the built-in Fantasy 5, Daily 3, Daily 4 and Daily 5 datasets
 # current without any manual approval: the workflow reads the official
 # Michigan Lottery Past Results CSV export, merges new draws into the
-# CSVs, and commits them. Runs at 11:00 a.m. ET, before the evening
-# draws; the export lags a day, so each run picks up yesterday's draws.
+# CSVs, and commits them. Runs at 6:07 a.m. EST (7:07 a.m. EDT); the
+# export lags a day, so each run picks up yesterday's draws.
 #
 # 2026-11-26: rewritten for the Lottery's redesigned site. The old
 # Playwright flow (old /resources/number-tools page, Start/End text
@@ -14,10 +14,10 @@ name: Nightly lottery results
 # so no browser and no Playwright install are needed anymore.
 on:
   schedule:
-    # 11:00 EST (16:00 UTC); 12:00 EDT in daylight time. Runs
-    # before the evening draws; the export lags a day, so this
-    # picks up yesterday's draws by late morning.
-    - cron: "0 16 * * *"
+    # 6:07 EST (11:07 UTC); 7:07 EDT in daylight time. Off the hour
+    # because GitHub delays runs at :00. Yesterday's draws should be
+    # in before the 10:52 a.m. page refresh and the midday cutoff.
+    - cron: "7 11 * * *"
   workflow_dispatch:
 
 permissions:
